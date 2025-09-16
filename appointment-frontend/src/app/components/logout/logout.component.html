@@ -1,0 +1,9 @@
+<div *ngIf="showDialog" class="dialog-overlay">
+  <div class="dialog-box">
+    <h2>Confirm Logout</h2>
+    <p>Are you sure you want to logout?</p>
+    <button (click)="onLogout()">Logout/Quit</button>
+    <button (click)="onCancel()">Cancel</button>
+  </div>
+</div>
+<button (click)="openDialog()">Logout</button>

@@ -1,0 +1,342 @@
+<div class="appointment-container">
+  <div class="header">
+    <h2>APPOINTMENTS</h2>
+    <div class="nav-tabs">
+      <button class="tab" (click)="navigateToPage('schedule')">Schedule</button>
+      <button class="tab">Manage</button>
+      <button class="tab" (click)="navigateToPage('status')">Status</button>
+      <button class="tab active" (click)="navigateToPage('settings')">
+        Settings
+      </button>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <!-- Left Sidebar - Settings Categories -->
+    <div class="sidebar">
+      <div class="settings-list">
+        <div
+          class="settings-item"
+          [class.active]="selectedCategory === 'general'"
+          (click)="selectCategory('general')"
+        >
+          General Settings
+        </div>
+        <div
+          class="settings-item"
+          [class.active]="selectedCategory === 'categories'"
+          (click)="selectCategory('categories')"
+        >
+          Categories
+        </div>
+        <div
+          class="settings-item"
+          [class.active]="selectedCategory === 'people'"
+          (click)="selectCategory('people')"
+        >
+          People
+        </div>
+        <div
+          class="settings-item"
+          [class.active]="selectedCategory === 'notifications'"
+          (click)="selectCategory('notifications')"
+        >
+          Notifications
+        </div>
+        <div
+          class="settings-item"
+          [class.active]="selectedCategory === 'backup'"
+          (click)="selectCategory('backup')"
+        >
+          Backup & Export
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content - Settings Forms -->
+    <div class="main-content">
+      <div class="form-buttons-top">
+        <button class="btn btn-submit" (click)="onSave()">Save</button>
+        <button class="btn btn-cancel" (click)="onCancel()">Cancel</button>
+      </div>
+
+      <!-- General Settings -->
+      <div class="settings-form" *ngIf="selectedCategory === 'general'">
+        <h3 class="section-title">General Settings</h3>
+
+        <div class="form-row">
+          <label class="form-label">Default<br />Duration</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="settings.defaultDuration" class="form-select">
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="90">1.5 hours</option>
+              <option value="120">2 hours</option>
+            </select>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Time Zone</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="settings.timezone" class="form-select">
+              <option value="UTC">UTC</option>
+              <option value="EST">Eastern Time</option>
+              <option value="PST">Pacific Time</option>
+              <option value="CST">Central Time</option>
+              <option value="IST">India Standard Time</option>
+            </select>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Business<br />Hours</label>
+          <div class="time-range">
+            <input
+              type="time"
+              [(ngModel)]="settings.businessStart"
+              class="time-input"
+            />
+            <span class="time-separator">to</span>
+            <input
+              type="time"
+              [(ngModel)]="settings.businessEnd"
+              class="time-input"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Working<br />Days</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label" *ngFor="let day of weekDays">
+              <input
+                type="checkbox"
+                [checked]="settings.workingDays.includes(day.value)"
+                (change)="toggleWorkingDay(day.value)"
+              />
+              {{ day.label }}
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Settings -->
+      <div class="settings-form" *ngIf="selectedCategory === 'categories'">
+        <h3 class="section-title">Appointment Categories</h3>
+
+        <div class="form-row">
+          <label class="form-label">Add New<br />Category</label>
+          <div class="add-item-group">
+            <input
+              type="text"
+              [(ngModel)]="newCategory"
+              placeholder="Category name"
+              class="form-input"
+            />
+            <button class="btn btn-add" (click)="addCategory()">Add</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Existing<br />Categories</label>
+          <div class="item-list">
+            <div
+              class="item-row"
+              *ngFor="let category of categories; let i = index"
+            >
+              <input
+                type="text"
+                [(ngModel)]="category.name"
+                class="form-input"
+              />
+              <button class="btn btn-delete-small" (click)="removeCategory(i)">
+                ×
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- People Settings -->
+      <div class="settings-form" *ngIf="selectedCategory === 'people'">
+        <h3 class="section-title">People Management</h3>
+
+        <div class="form-row">
+          <label class="form-label">Add New<br />Person</label>
+          <div class="add-person-group">
+            <input
+              type="text"
+              [(ngModel)]="newPerson.name"
+              placeholder="Full name"
+              class="form-input"
+            />
+            <input
+              type="email"
+              [(ngModel)]="newPerson.email"
+              placeholder="Email address"
+              class="form-input"
+            />
+            <button class="btn btn-add" (click)="addPerson()">Add</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Existing<br />People</label>
+          <div class="people-list">
+            <div
+              class="person-row"
+              *ngFor="let person of people; let i = index"
+            >
+              <input type="text" [(ngModel)]="person.name" class="form-input" />
+              <input
+                type="email"
+                [(ngModel)]="person.email"
+                class="form-input"
+              />
+              <button class="btn btn-delete-small" (click)="removePerson(i)">
+                ×
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Settings -->
+      <div class="settings-form" *ngIf="selectedCategory === 'notifications'">
+        <h3 class="section-title">Notification Settings</h3>
+
+        <div class="form-row">
+          <label class="form-label">Email<br />Notifications</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="settings.notifications.appointmentCreated"
+              />
+              New appointment created
+            </label>
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="settings.notifications.appointmentUpdated"
+              />
+              Appointment updated
+            </label>
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="settings.notifications.appointmentCancelled"
+              />
+              Appointment cancelled
+            </label>
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="settings.notifications.reminderEmails"
+              />
+              Send reminder emails
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Reminder<br />Timing</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="settings.reminderTime" class="form-select">
+              <option value="15">15 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="1440">1 day before</option>
+              <option value="2880">2 days before</option>
+            </select>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Admin Email</label>
+          <input
+            type="email"
+            [(ngModel)]="settings.adminEmail"
+            class="form-input"
+            placeholder="admin@example.com"
+          />
+        </div>
+      </div>
+
+      <!-- Backup & Export Settings -->
+      <div class="settings-form" *ngIf="selectedCategory === 'backup'">
+        <h3 class="section-title">Backup & Export</h3>
+
+        <div class="form-row">
+          <label class="form-label">Auto Backup</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" [(ngModel)]="settings.autoBackup" />
+              Enable automatic backup
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Backup<br />Frequency</label>
+          <div class="select-wrapper">
+            <select
+              [(ngModel)]="settings.backupFrequency"
+              class="form-select"
+              [disabled]="!settings.autoBackup"
+            >
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Export Data</label>
+          <div class="export-buttons">
+            <button class="btn btn-export" (click)="exportData('csv')">
+              Export as CSV
+            </button>
+            <button class="btn btn-export" (click)="exportData('json')">
+              Export as JSON
+            </button>
+            <button class="btn btn-export" (click)="exportData('pdf')">
+              Export as PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Import Data</label>
+          <div class="import-section">
+            <input
+              type="file"
+              #fileInput
+              (change)="onFileSelected($event)"
+              accept=".csv,.json"
+              class="file-input"
+            />
+            <button class="btn btn-import" (click)="fileInput.click()">
+              Choose File
+            </button>
+            <button
+              class="btn btn-import"
+              (click)="importData()"
+              [disabled]="!selectedFile"
+            >
+              Import
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

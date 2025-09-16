@@ -1,0 +1,281 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.appointment-container {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #4a90e2 0%, #9b59b6 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.header {
+  background: linear-gradient(135deg, #3498db 0%, #8e44ad 100%);
+  padding: 15px 20px;
+  border-radius: 8px 8px 0 0;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-bottom: none;
+}
+
+.header h2 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 5px;
+}
+
+.tab {
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.tab.active {
+  background: white;
+  font-weight: bold;
+  border-color: #999;
+}
+
+.tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.settings-icon {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.content-wrapper {
+  display: flex;
+  background: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid #ccc;
+  min-height: 400px;
+  position: relative;
+}
+
+.sidebar {
+  width: 200px;
+  background: #2c3e50;
+  color: white;
+  padding: 0;
+  border-right: 1px solid #34495e;
+}
+
+.appointment-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.appointment-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.2s;
+}
+
+.appointment-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.appointment-item.active {
+  background: rgba(74, 144, 226, 0.3);
+  border-left: 3px solid #4a90e2;
+}
+
+.main-content {
+  flex: 1;
+  background: #f5f5f5;
+  position: relative;
+  padding: 0;
+}
+
+.form-buttons-top {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.btn {
+  padding: 6px 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.btn-submit {
+  background: #4a90e2;
+  color: white;
+  border-color: #357abd;
+}
+
+.btn-cancel {
+  background: #6c757d;
+  color: white;
+  border-color: #545b62;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.appointment-form {
+  padding: 60px 30px 30px 30px;
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.form-label {
+  width: 80px;
+  font-size: 12px;
+  font-weight: normal;
+  color: #333;
+  text-align: right;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.date-time-inputs {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.date-input,
+.time-input {
+  padding: 6px 30px 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 12px;
+  background: white;
+  width: 120px;
+}
+
+.icon {
+  position: absolute;
+  right: 8px;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 200px;
+}
+
+.form-select {
+  width: 100%;
+  padding: 6px 25px 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 12px;
+  background: white;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.dropdown-arrow {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  pointer-events: none;
+  color: #666;
+}
+
+.form-textarea {
+  width: 300px;
+  height: 80px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  resize: none;
+  background: white;
+}
+
+.form-select:focus,
+.date-input:focus,
+.time-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.error {
+  color: #dc3545;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+  .appointment-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .appointment-item {
+    white-space: nowrap;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-label {
+    text-align: left;
+    width: auto;
+  }
+
+  .date-time-inputs {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

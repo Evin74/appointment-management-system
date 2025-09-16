@@ -1,0 +1,91 @@
+<div class="appointment-container">
+  <div class="header">
+    <h2>APPOINTMENTS</h2>
+    <div class="nav-tabs">
+      <button class="tab" (click)="navigateToPage('schedule')">Schedule</button>
+      <button class="tab active">Manage</button>
+      <button class="tab" (click)="navigateToPage('status')">Status</button>
+      <button class="tab" (click)="navigateToPage('settings')">Settings</button>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <!-- Left Sidebar - Appointment List -->
+    <div class="sidebar">
+      <div class="appointment-list">
+        <div class="appointment-item">2025 May 01, 10:00 AM</div>
+        <div class="appointment-item">2025 May 03, 04:00 PM</div>
+        <div class="appointment-item active">2025 May 05, 11:15 AM</div>
+        <div class="appointment-item">2025 May 11, 12:30 PM</div>
+      </div>
+    </div>
+
+    <!-- Main Content - Edit Form -->
+    <div class="main-content">
+      <div class="form-buttons-top">
+        <button class="btn btn-submit">Submit</button>
+        <button class="btn btn-cancel">Cancel</button>
+      </div>
+
+      <form
+        [formGroup]="appointmentForm"
+        (ngSubmit)="onSubmit()"
+        class="appointment-form"
+      >
+        <!-- Date & Time Row -->
+        <div class="form-row">
+          <label class="form-label">Date<br />Time</label>
+          <div class="date-time-inputs">
+            <div class="input-group">
+              <input
+                type="date"
+                formControlName="dateTime"
+                class="date-input"
+              />
+              <span class="icon calendar-icon">📅</span>
+            </div>
+            <div class="input-group">
+              <input type="time" formControlName="time" class="time-input" />
+              <span class="icon clock-icon">🕐</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Row -->
+        <div class="form-row">
+          <label class="form-label">Category</label>
+          <div class="select-wrapper">
+            <select formControlName="category" class="form-select">
+              <option value="">Select</option>
+              <option value="doctor">Doctor</option>
+              <option value="engineer">Engineer</option>
+              <option value="consultation">Consultation</option>
+              <option value="meeting">Meeting</option>
+            </select>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+        </div>
+
+        <!-- Person Row -->
+        <div class="form-row">
+          <label class="form-label">Person</label>
+          <div class="select-wrapper">
+            <select formControlName="personName" class="form-select">
+              <option value="">Select</option>
+              <option value="john-doe">John Doe</option>
+              <option value="jane-smith">Jane Smith</option>
+              <option value="mike-johnson">Mike Johnson</option>
+            </select>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+        </div>
+
+        <!-- Reason Row -->
+        <div class="form-row">
+          <label class="form-label">Reason</label>
+          <textarea formControlName="reason" class="form-textarea"></textarea>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

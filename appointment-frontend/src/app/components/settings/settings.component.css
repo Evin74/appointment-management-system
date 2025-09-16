@@ -1,0 +1,405 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.appointment-container {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #4a90e2 0%, #9b59b6 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.header {
+  background: linear-gradient(135deg, #3498db 0%, #8e44ad 100%);
+  padding: 15px 20px;
+  border-radius: 8px 8px 0 0;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-bottom: none;
+}
+
+.header h2 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 5px;
+}
+
+.tab {
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.tab.active {
+  background: white;
+  font-weight: bold;
+  border-color: #999;
+}
+
+.tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.settings-icon {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.content-wrapper {
+  display: flex;
+  background: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid #ccc;
+  min-height: 500px;
+  position: relative;
+}
+
+.sidebar {
+  width: 200px;
+  background: #2c3e50;
+  color: white;
+  padding: 0;
+  border-right: 1px solid #34495e;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.2s;
+}
+
+.settings-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.settings-item.active {
+  background: rgba(74, 144, 226, 0.3);
+  border-left: 3px solid #4a90e2;
+}
+
+.main-content {
+  flex: 1;
+  background: #f5f5f5;
+  position: relative;
+  padding: 0;
+}
+
+.form-buttons-top {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.btn {
+  padding: 6px 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.btn-submit {
+  background: #4a90e2;
+  color: white;
+  border-color: #357abd;
+}
+
+.btn-cancel {
+  background: #6c757d;
+  color: white;
+  border-color: #545b62;
+}
+
+.btn-add {
+  background: #28a745;
+  color: white;
+  border-color: #1e7e34;
+  padding: 6px 12px;
+}
+
+.btn-delete-small {
+  background: #dc3545;
+  color: white;
+  border-color: #bd2130;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn-export,
+.btn-import {
+  background: #17a2b8;
+  color: white;
+  border-color: #117a8b;
+  margin-right: 5px;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settings-form {
+  padding: 60px 30px 30px 30px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #ddd;
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  gap: 20px;
+}
+
+.form-label {
+  width: 80px;
+  font-size: 12px;
+  font-weight: normal;
+  color: #333;
+  text-align: right;
+  padding-top: 8px;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.form-input {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 12px;
+  background: white;
+  width: 200px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 200px;
+}
+
+.form-select {
+  width: 100%;
+  padding: 6px 25px 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 12px;
+  background: white;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.form-select:disabled {
+  background: #f5f5f5;
+  color: #999;
+}
+
+.dropdown-arrow {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  pointer-events: none;
+  color: #666;
+}
+
+.time-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-input {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 12px;
+  background: white;
+  width: 100px;
+}
+
+.time-separator {
+  font-size: 12px;
+  color: #666;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin: 0;
+}
+
+.add-item-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.add-person-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 300px;
+}
+
+.item-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.people-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 400px;
+}
+
+.person-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.person-row .form-input {
+  flex: 1;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.import-section {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.file-input {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+  .settings-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .settings-item {
+    white-space: nowrap;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-label {
+    text-align: left;
+    width: auto;
+  }
+
+  .time-range {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .add-item-group,
+  .add-person-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-input,
+  .select-wrapper,
+  .item-list,
+  .people-list {
+    width: 100%;
+  }
+
+  .export-buttons {
+    flex-direction: column;
+  }
+
+  .import-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

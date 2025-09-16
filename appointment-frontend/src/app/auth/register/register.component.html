@@ -1,0 +1,168 @@
+<!-- register.component.html -->
+<div class="registration-container">
+  <div class="form-header">
+    <h1 class="form-title">Registration</h1>
+    <button type="button" class="register-btn-header">Register</button>
+  </div>
+
+  <form
+    [formGroup]="registerForm"
+    (ngSubmit)="onSubmit()"
+    class="registration-form"
+  >
+    <div class="form-row">
+      <label class="form-label" for="name">Name</label>
+      <div class="input-container">
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="form-input"
+        />
+        <div
+          *ngIf="
+            (submitted && hasError('name', 'required')) ||
+            hasError('name', 'minlength')
+          "
+          class="error"
+        >
+          <div *ngIf="hasError('name', 'required')">Name is required</div>
+          <div *ngIf="hasError('name', 'minlength')">
+            Name must be at least 2 characters
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="email">Email</label>
+      <div class="input-container">
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-input"
+        />
+        <div
+          *ngIf="
+            submitted &&
+            (hasError('email', 'required') || hasError('email', 'email'))
+          "
+          class="error"
+        >
+          <div *ngIf="hasError('email', 'required')">Email is required</div>
+          <div *ngIf="hasError('email', 'email')">
+            Email must be a valid email address
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="mobile">Mobile</label>
+      <div class="input-container">
+        <input
+          type="tel"
+          id="mobile"
+          formControlName="mobile"
+          class="form-input"
+        />
+        <div
+          *ngIf="
+            submitted &&
+            (hasError('mobile', 'required') || hasError('mobile', 'pattern'))
+          "
+          class="error"
+        >
+          <div *ngIf="hasError('mobile', 'required')">
+            Mobile number is required
+          </div>
+          <div *ngIf="hasError('mobile', 'pattern')">
+            Mobile number must be valid
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="username">Username</label>
+      <div class="input-container">
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          class="form-input"
+        />
+        <div
+          *ngIf="
+            submitted &&
+            (hasError('username', 'required') ||
+              hasError('username', 'minlength'))
+          "
+          class="error"
+        >
+          <div *ngIf="hasError('username', 'required')">
+            Username is required
+          </div>
+          <div *ngIf="hasError('username', 'minlength')">
+            Username must be at least 3 characters
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="password">Password</label>
+      <div class="input-container">
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          class="form-input"
+        />
+        <div
+          *ngIf="
+            submitted &&
+            (hasError('password', 'required') ||
+              hasError('password', 'minlength'))
+          "
+          class="error"
+        >
+          <div *ngIf="hasError('password', 'required')">
+            Password is required
+          </div>
+          <div *ngIf="hasError('password', 'minlength')">
+            Password must be at least 6 characters
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="confirmPassword">Confirm Password</label>
+      <div class="input-container">
+        <input
+          type="password"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          class="form-input"
+        />
+        <div
+          *ngIf="
+            submitted &&
+            (hasError('confirmPassword', 'required') ||
+              hasError('confirmPassword', 'mustMatch'))
+          "
+          class="error"
+        >
+          <div *ngIf="hasError('confirmPassword', 'required')">
+            Confirm Password is required
+          </div>
+          <div *ngIf="hasError('confirmPassword', 'mustMatch')">
+            Passwords must match
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

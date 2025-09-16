@@ -1,0 +1,155 @@
+<div class="appointment-container">
+  <div class="header">
+    <h2>APPOINTMENTS</h2>
+    <div class="nav-tabs">
+      <button class="tab">Schedule</button>
+      <button class="tab">Manage</button>
+      <button class="tab active">Status</button>
+      <button class="tab">Settings</button>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="main-content">
+      <!-- Statistics Bar -->
+      <div class="stats-bar">
+        <div class="stat-item stat-active">
+          <div class="stat-number">{{ activeAppointments?.length || 0 }}</div>
+          <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-item stat-expired">
+          <div class="stat-number">{{ expiredAppointments?.length || 0 }}</div>
+          <div class="stat-label">Expired</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">
+            {{
+              (activeAppointments?.length || 0) +
+                (expiredAppointments?.length || 0)
+            }}
+          </div>
+          <div class="stat-label">Total</div>
+        </div>
+      </div>
+
+      <!-- Active Appointments Section -->
+      <div class="appointments-section">
+        <div class="section-header">Active Appointments</div>
+        <div class="table-container">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Date/Time</th>
+                <th>Category</th>
+                <th>Person Name</th>
+                <th>Reason</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let appointment of activeAppointments">
+                <td class="date-time">
+                  {{ appointment.dateTime | date : "MMM d, y, h:mm a" }}
+                </td>
+                <td>
+                  <span
+                    class="category-badge"
+                    [ngClass]="'category-' + appointment.category.toLowerCase()"
+                  >
+                    {{ appointment.category }}
+                  </span>
+                </td>
+                <td class="person-name">{{ appointment.personName }}</td>
+                <td class="reason-text" [title]="appointment.reason">
+                  {{ appointment.reason }}
+                </td>
+                <td class="actions-cell">
+                  <button
+                    class="action-btn btn-edit"
+                    (click)="editAppointment(appointment.id)"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    class="action-btn btn-delete"
+                    (click)="deleteAppointment(appointment.id)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr
+                *ngIf="!activeAppointments || activeAppointments.length === 0"
+              >
+                <td colspan="5" class="no-appointments">
+                  No active appointments found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Expired Appointments Section -->
+      <div class="appointments-section">
+        <div class="section-header expired">Expired Appointments</div>
+        <div class="table-container">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Date/Time</th>
+                <th>Category</th>
+                <th>Person Name</th>
+                <th>Reason</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let appointment of expiredAppointments"
+                class="expired-row"
+              >
+                <td class="date-time">
+                  {{ appointment.dateTime | date : "MMM d, y, h:mm a" }}
+                </td>
+                <td>
+                  <span
+                    class="category-badge"
+                    [ngClass]="'category-' + appointment.category.toLowerCase()"
+                  >
+                    {{ appointment.category }}
+                  </span>
+                </td>
+                <td class="person-name">{{ appointment.personName }}</td>
+                <td class="reason-text" [title]="appointment.reason">
+                  {{ appointment.reason }}
+                </td>
+                <td class="actions-cell">
+                  <button
+                    class="action-btn btn-edit"
+                    (click)="editAppointment(appointment.id)"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    class="action-btn btn-delete"
+                    (click)="deleteAppointment(appointment.id)"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              <tr
+                *ngIf="!expiredAppointments || expiredAppointments.length === 0"
+              >
+                <td colspan="5" class="no-appointments">
+                  No expired appointments found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

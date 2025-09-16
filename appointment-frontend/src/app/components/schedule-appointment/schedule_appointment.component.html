@@ -1,0 +1,116 @@
+<div class="appointment-container">
+  <div class="header">
+    <h2>APPOINTMENTS</h2>
+    <div class="nav-tabs">
+      <button class="tab active">Schedule</button>
+      <button class="tab">Manage</button>
+      <button class="tab">Status</button>
+      <button class="tab">Settings</button>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="main-content">
+      <div class="form-buttons-top">
+        <button class="btn btn-submit" type="submit" form="appointmentForm">
+          Save
+        </button>
+        <button class="btn btn-cancel" type="button" (click)="onCancel()">
+          Cancel
+        </button>
+      </div>
+
+      <div class="appointment-form">
+        <form
+          [formGroup]="appointmentForm"
+          (ngSubmit)="onSubmit()"
+          id="appointmentForm"
+        >
+          <!-- Date/Time Row -->
+          <div class="form-row">
+            <label class="form-label">Date<br />Time</label>
+            <div class="date-time-inputs">
+              <div class="input-group">
+                <input
+                  type="date"
+                  class="datetime-input"
+                  [class.error-field]="submitted && f['dateTime'].errors"
+                  formControlName="dateTime"
+                />
+              </div>
+              <div class="input-group">
+                <input
+                  type="time"
+                  class="datetime-input"
+                  [class.error-field]="submitted && f['dateTime'].errors"
+                  formControlName="dateTime"
+                />
+              </div>
+            </div>
+          </div>
+          <div *ngIf="submitted && f['dateTime'].errors" class="error">
+            <div *ngIf="f['dateTime'].errors['required']">
+              Date/Time is required
+            </div>
+          </div>
+
+          <!-- Category Row -->
+          <div class="form-row">
+            <label class="form-label">Category</label>
+            <div class="select-wrapper">
+              <select
+                class="form-select"
+                [class.error-field]="submitted && f['category'].errors"
+                formControlName="category"
+              >
+                <option value="">Select Category</option>
+                <option value="doctor">Doctor</option>
+                <option value="engineer">Engineer</option>
+                <option value="consultant">Consultant</option>
+                <option value="meeting">Meeting</option>
+                <option value="personal">Personal</option>
+              </select>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+          </div>
+          <div *ngIf="submitted && f['category'].errors" class="error">
+            <div *ngIf="f['category'].errors['required']">
+              Category is required
+            </div>
+          </div>
+
+          <!-- Person Name Row -->
+          <div class="form-row">
+            <label class="form-label">Person</label>
+            <input
+              class="form-input"
+              type="text"
+              [class.error-field]="submitted && f['personName'].errors"
+              formControlName="personName"
+              placeholder="Enter person name"
+            />
+          </div>
+          <div *ngIf="submitted && f['personName'].errors" class="error">
+            <div *ngIf="f['personName'].errors['required']">
+              Person Name is required
+            </div>
+          </div>
+
+          <!-- Reason Row -->
+          <div class="form-row">
+            <label class="form-label">Reason</label>
+            <textarea
+              class="form-textarea"
+              [class.error-field]="submitted && f['reason'].errors"
+              formControlName="reason"
+              placeholder="Enter reason for appointment..."
+            ></textarea>
+          </div>
+          <div *ngIf="submitted && f['reason'].errors" class="error">
+            <div *ngIf="f['reason'].errors['required']">Reason is required</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
